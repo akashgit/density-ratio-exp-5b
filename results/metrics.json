@@ -1,0 +1,145 @@
+{
+  "per_domain": {
+    "math": {
+      "split": "math",
+      "n_samples": 160,
+      "accuracy": 0.5875,
+      "precision": 0.5479,
+      "recall": 1.0,
+      "f1": 0.708,
+      "confusion_matrix": [
+        [
+          14,
+          66
+        ],
+        [
+          0,
+          80
+        ]
+      ],
+      "density_ratio": {
+        "pearson_r": 0.9298,
+        "pearson_p": 0.0,
+        "spearman_r": 0.7512,
+        "slope": 0.760561,
+        "intercept": 446.31,
+        "direction_agreement": 0.5875
+      },
+      "h_stats": {
+        "mean": -157.94,
+        "std": 0.23,
+        "min": -158.0,
+        "max": -157.0
+      },
+      "diagnostics": {
+        "h_vs_true_qwen_logprob_r": 0.2757,
+        "baseline_no_h_pearson_r": 0.9297,
+        "baseline_no_h_slope": 0.760611
+      }
+    },
+    "coding": {
+      "split": "coding",
+      "n_samples": 60,
+      "accuracy": 0.5167,
+      "precision": 0.5085,
+      "recall": 1.0,
+      "f1": 0.6742,
+      "confusion_matrix": [
+        [
+          1,
+          29
+        ],
+        [
+          0,
+          30
+        ]
+      ],
+      "density_ratio": {
+        "pearson_r": 0.952,
+        "pearson_p": 0.0,
+        "spearman_r": 0.7595,
+        "slope": 0.641171,
+        "intercept": 491.29,
+        "direction_agreement": 0.5167
+      },
+      "h_stats": {
+        "mean": -157.5,
+        "std": 0.5,
+        "min": -158.0,
+        "max": -157.0
+      },
+      "diagnostics": {
+        "h_vs_true_qwen_logprob_r": 0.7848,
+        "baseline_no_h_pearson_r": 0.9519,
+        "baseline_no_h_slope": 0.640777
+      }
+    },
+    "general": {
+      "split": "general",
+      "n_samples": 120,
+      "accuracy": 0.55,
+      "precision": 0.5263,
+      "recall": 1.0,
+      "f1": 0.6897,
+      "confusion_matrix": [
+        [
+          6,
+          54
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "density_ratio": {
+        "pearson_r": 0.9087,
+        "pearson_p": 0.0,
+        "spearman_r": 0.752,
+        "slope": 0.816677,
+        "intercept": 553.12,
+        "direction_agreement": 0.55
+      },
+      "h_stats": {
+        "mean": -157.61,
+        "std": 0.49,
+        "min": -158.0,
+        "max": -157.0
+      },
+      "diagnostics": {
+        "h_vs_true_qwen_logprob_r": 0.163,
+        "baseline_no_h_pearson_r": 0.9086,
+        "baseline_no_h_slope": 0.816845
+      }
+    }
+  },
+  "combined": {
+    "pearson_r": 0.9167,
+    "spearman_r": 0.7516,
+    "slope": 0.756914,
+    "intercept": 492.1,
+    "direction_agreement": 0.5618,
+    "n": 340,
+    "h_std": 0.43
+  },
+  "loss_type": "NCE + variance regularization",
+  "comparison": {
+    "exp4_ce": {
+      "pearson_r": 0.7799,
+      "slope": 0.0136,
+      "direction_agreement": 0.8225,
+      "h_std": "N/A (CE)"
+    },
+    "exp5_nce_collapsed": {
+      "pearson_r": 0.9166,
+      "slope": 0.7569,
+      "direction_agreement": 0.7882,
+      "h_std": 0.0
+    },
+    "exp5b_nce_varreg": {
+      "pearson_r": 0.9167,
+      "slope": 0.756914,
+      "direction_agreement": 0.5618,
+      "h_std": 0.43
+    }
+  }
+}

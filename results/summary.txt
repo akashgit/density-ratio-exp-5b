@@ -1,0 +1,34 @@
+============================================================
+DENSITY RATIO ESTIMATOR 5b — NCE + VARIANCE REGULARIZATION
+Qwen3.5-4B vs Gemma-4-E4B-it
+Fix: variance reg on h(x), LoRA rank 64, LR 5e-5
+============================================================
+
+Model: Qwen/Qwen2-1.5B-Instruct + LoRA (rank=64, num_labels=1)
+
+--- Per-Domain Results ---
+  math: acc=0.5875 r=0.9298 slope=0.7606 dir=58.8% h_std=0.2 h_vs_qwen=0.2757 (n=160)
+  coding: acc=0.5167 r=0.9520 slope=0.6412 dir=51.7% h_std=0.5 h_vs_qwen=0.7848 (n=60)
+  general: acc=0.5500 r=0.9087 slope=0.8167 dir=55.0% h_std=0.5 h_vs_qwen=0.1630 (n=120)
+
+--- COMBINED DENSITY RATIO ---
+  Pearson r  = 0.9167
+  Spearman r = 0.7516
+  Slope      = 0.7569
+  Direction  = 56.2%
+  h(x) std   = 0.4
+  n          = 340
+
+--- THREE-WAY COMPARISON ---
+  Metric                       Exp4 (CE)   Exp5 (NCE) Exp5b (VarReg)
+  Pearson r                       0.7799       0.9166         0.9167
+  Slope                           0.0136       0.7569         0.7569
+  Direction                       0.8225       0.7882         0.5618
+  h(x) std                           N/A          0.0            0.4
+
+--- KEY QUESTIONS ---
+  h(x) collapse fixed? NO (std=0.4) — need stronger regularization
+  Slope improved over Exp5? NO (0.7569)
+  math: h adds value? baseline_r=0.9297 vs with_h_r=0.9298 (delta=+0.0001)
+  coding: h adds value? baseline_r=0.9519 vs with_h_r=0.9520 (delta=+0.0001)
+  general: h adds value? baseline_r=0.9086 vs with_h_r=0.9087 (delta=+0.0001)
